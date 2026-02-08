@@ -1,26 +1,294 @@
 @import "tailwindcss";
 
+/*
+ * ============================================================================
+ * BENEDICTION LOGISTICS — Design System
+ * ============================================================================
+ * Brand-consistent design tokens derived from the company logo.
+ * Primary brand color: Warm Orange (#D07B2F)
+ * Brand personality: Fast, reliable, professional, trustworthy
+ * ============================================================================
+ */
+
+/* ─── Light Theme (Default) ──────────────────────────────────────────────── */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Primary brand orange — extracted from logo */
+  --color-primary-50: #FEF7ED;
+  --color-primary-100: #FCECD6;
+  --color-primary-200: #F9D5AC;
+  --color-primary-300: #F5B878;
+  --color-primary-400: #EF9642;
+  --color-primary-500: #D07B2F;
+  --color-primary-600: #B86420;
+  --color-primary-700: #994D1B;
+  --color-primary-800: #7D3E1D;
+  --color-primary-900: #66341B;
+  --color-primary-950: #38190B;
+
+  /* Neutral warm grays */
+  --color-neutral-50: #FAFAF8;
+  --color-neutral-100: #F5F4F1;
+  --color-neutral-200: #E8E6E1;
+  --color-neutral-300: #D6D3CC;
+  --color-neutral-400: #ADA89E;
+  --color-neutral-500: #8A8478;
+  --color-neutral-600: #6E6A5E;
+  --color-neutral-700: #5A574D;
+  --color-neutral-800: #4A4840;
+  --color-neutral-900: #2D2B26;
+  --color-neutral-950: #1A1915;
+
+  /* Accent teal */
+  --color-accent-50: #EEFBF7;
+  --color-accent-100: #D5F5EB;
+  --color-accent-200: #AEE9D8;
+  --color-accent-300: #79D7C0;
+  --color-accent-400: #44BEA3;
+  --color-accent-500: #23A389;
+  --color-accent-600: #168470;
+  --color-accent-700: #136A5B;
+  --color-accent-800: #13544A;
+  --color-accent-900: #12463E;
+  --color-accent-950: #062924;
+
+  /* Semantic */
+  --color-success: #16A34A;
+  --color-success-light: #D1FAE5;
+  --color-warning: #EAB308;
+  --color-warning-light: #FEF3C7;
+  --color-error: #DC2626;
+  --color-error-light: #FEE2E2;
+  --color-info: #2563EB;
+  --color-info-light: #DBEAFE;
+
+  /* Semantic mappings — surfaces & text */
+  --background: #FEFDFB;
+  --background-secondary: #F5F4F1;
+  --background-tertiary: #E8E6E1;
+  --foreground: #1A1915;
+  --foreground-secondary: #4A4840;
+  --foreground-muted: #8A8478;
+  --border: #E8E6E1;
+  --border-strong: #D6D3CC;
+  --ring: #D07B2F;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgba(26, 25, 21, 0.05);
+  --shadow: 0 1px 3px 0 rgba(26, 25, 21, 0.1), 0 1px 2px -1px rgba(26, 25, 21, 0.1);
+  --shadow-md: 0 4px 6px -1px rgba(26, 25, 21, 0.1), 0 2px 4px -2px rgba(26, 25, 21, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(26, 25, 21, 0.1), 0 4px 6px -4px rgba(26, 25, 21, 0.1);
+  --shadow-xl: 0 20px 25px -5px rgba(26, 25, 21, 0.1), 0 8px 10px -6px rgba(26, 25, 21, 0.1);
+  --shadow-glow: 0 0 20px rgba(208, 123, 47, 0.3);
+
+  /* Border radius */
+  --radius-sm: 0.25rem;
+  --radius: 0.5rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+  --radius-full: 9999px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* ─── Dark Theme ─────────────────────────────────────────────────────────── */
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #121110;
+    --background-secondary: #1A1915;
+    --background-tertiary: #2D2B26;
+    --foreground: #F5F4F1;
+    --foreground-secondary: #D6D3CC;
+    --foreground-muted: #8A8478;
+    --border: #2D2B26;
+    --border-strong: #4A4840;
+    --ring: #EF9642;
+
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+    --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.4), 0 1px 2px -1px rgba(0, 0, 0, 0.4);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -2px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -4px rgba(0, 0, 0, 0.4);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.4), 0 8px 10px -6px rgba(0, 0, 0, 0.4);
+    --shadow-glow: 0 0 20px rgba(239, 150, 66, 0.25);
   }
+}
+
+/* ─── Tailwind Theme Integration ─────────────────────────────────────────── */
+
+@theme inline {
+  /* Brand colors */
+  --color-primary-50: var(--color-primary-50);
+  --color-primary-100: var(--color-primary-100);
+  --color-primary-200: var(--color-primary-200);
+  --color-primary-300: var(--color-primary-300);
+  --color-primary-400: var(--color-primary-400);
+  --color-primary-500: var(--color-primary-500);
+  --color-primary-600: var(--color-primary-600);
+  --color-primary-700: var(--color-primary-700);
+  --color-primary-800: var(--color-primary-800);
+  --color-primary-900: var(--color-primary-900);
+  --color-primary-950: var(--color-primary-950);
+
+  --color-neutral-50: var(--color-neutral-50);
+  --color-neutral-100: var(--color-neutral-100);
+  --color-neutral-200: var(--color-neutral-200);
+  --color-neutral-300: var(--color-neutral-300);
+  --color-neutral-400: var(--color-neutral-400);
+  --color-neutral-500: var(--color-neutral-500);
+  --color-neutral-600: var(--color-neutral-600);
+  --color-neutral-700: var(--color-neutral-700);
+  --color-neutral-800: var(--color-neutral-800);
+  --color-neutral-900: var(--color-neutral-900);
+  --color-neutral-950: var(--color-neutral-950);
+
+  --color-accent-50: var(--color-accent-50);
+  --color-accent-100: var(--color-accent-100);
+  --color-accent-200: var(--color-accent-200);
+  --color-accent-300: var(--color-accent-300);
+  --color-accent-400: var(--color-accent-400);
+  --color-accent-500: var(--color-accent-500);
+  --color-accent-600: var(--color-accent-600);
+  --color-accent-700: var(--color-accent-700);
+  --color-accent-800: var(--color-accent-800);
+  --color-accent-900: var(--color-accent-900);
+  --color-accent-950: var(--color-accent-950);
+
+  /* Semantic mappings */
+  --color-background: var(--background);
+  --color-background-secondary: var(--background-secondary);
+  --color-background-tertiary: var(--background-tertiary);
+  --color-foreground: var(--foreground);
+  --color-foreground-secondary: var(--foreground-secondary);
+  --color-foreground-muted: var(--foreground-muted);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-ring: var(--ring);
+
+  --color-success: var(--color-success);
+  --color-success-light: var(--color-success-light);
+  --color-warning: var(--color-warning);
+  --color-warning-light: var(--color-warning-light);
+  --color-error: var(--color-error);
+  --color-error-light: var(--color-error-light);
+  --color-info: var(--color-info);
+  --color-info-light: var(--color-info-light);
+
+  /* Fonts */
+  --font-heading: "Poppins", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "Geist Mono", "Fira Code", monospace;
+
+  /* Shadows */
+  --shadow-sm: var(--shadow-sm);
+  --shadow-DEFAULT: var(--shadow);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+  --shadow-xl: var(--shadow-xl);
+  --shadow-glow: var(--shadow-glow);
+
+  /* Border radius */
+  --radius-sm: var(--radius-sm);
+  --radius-DEFAULT: var(--radius);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+  --radius-2xl: var(--radius-2xl);
+  --radius-full: var(--radius-full);
+}
+
+/* ─── Base Styles ────────────────────────────────────────────────────────── */
+
+* {
+  border-color: var(--border);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body), sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Utility Classes ────────────────────────────────────────────────────── */
+
+/* Brand heading style — mimics the "LOGISTICS" text from logo */
+.brand-heading {
+  font-family: var(--font-heading), sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Brand subheading — mimics "By Benediction" text from logo */
+.brand-subheading {
+  font-family: var(--font-heading), sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.025em;
+}
+
+/* Brand gradient text */
+.text-brand-gradient {
+  background: linear-gradient(135deg, var(--color-primary-400), var(--color-primary-600));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Brand gradient background */
+.bg-brand-gradient {
+  background: linear-gradient(135deg, var(--color-primary-500), var(--color-primary-700));
+}
+
+.bg-brand-gradient-light {
+  background: linear-gradient(135deg, var(--color-primary-50), var(--color-primary-100));
+}
+
+/* Card hover effect */
+.card-hover {
+  transition: all 200ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Focus ring — brand orange */
+.focus-brand:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-neutral-400);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-neutral-500);
+}
+
+/* Selection color */
+::selection {
+  background-color: var(--color-primary-200);
+  color: var(--color-primary-950);
+}
+
+@media (prefers-color-scheme: dark) {
+  ::selection {
+    background-color: var(--color-primary-800);
+    color: var(--color-primary-100);
+  }
 }
