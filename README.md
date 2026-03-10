@@ -1,8 +1,71 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Benediction Logistics
+
+Next.js full-stack logistics platform: partner selection, tracking, dynamic pricing, batch shipping, analytics, customer accounts, pickups, and integrations (WhatsApp/USSD). Uses the existing design system (brand orange, warm grays, accent teal).
 
 ## Getting Started
 
-First, run the development server:
+### Without database (mock + localStorage)
+
+```bash
+npm install
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000). Shipments, addresses, and pickups are stored in the browser.
+
+### With PostgreSQL (API + DB)
+
+1. Create a PostgreSQL database and set its URL in `.env` (copy from `.env.example`).
+2. Install dependencies and generate Prisma client:
+
+```bash
+npm install
+npm run db:generate
+```
+
+3. Push the schema and seed partners (and a demo user):
+
+```bash
+npm run db:push
+npm run db:seed
+```
+
+4. In `.env`, set:
+   - `DATABASE_URL` — your Postgres connection string
+   - `NEXT_PUBLIC_USE_API=true` — so the frontend uses the API
+   - `NEXT_PUBLIC_DEMO_USER_ID` — copy the demo user id printed by `db:seed`
+
+5. Run the app:
+
+```bash
+npm run dev
+```
+
+## Scripts
+
+| Script | Description |
+|--------|-------------|
+| `npm run dev` | Start dev server |
+| `npm run build` | Prisma generate + Next.js build |
+| `npm run db:push` | Push Prisma schema to DB (no migrations) |
+| `npm run db:migrate` | Run migrations (creates migration history) |
+| `npm run db:seed` | Seed partners and demo user |
+| `npm run db:generate` | Generate Prisma client |
+
+## API routes
+
+- `GET/POST /api/shipments` — list, create
+- `GET /api/shipments/[id]` — one shipment
+- `POST /api/shipments/batch` — batch create
+- `GET /api/tracking?q=` — track by number or id
+- `GET /api/pricing/quote` — dynamic quote (origin, destination, weight, express, insurance)
+- `GET /api/partners` — list partners
+- `GET /api/analytics/overview` — revenue, delivery rates, by partner/region
+- `GET/POST /api/addresses`, `PATCH/DELETE /api/addresses/[id]` — saved addresses (requires `x-user-id` or `DEMO_USER_ID`)
+- `GET/POST /api/pickups` — pickups (requires user)
+- `GET /api/rewards` — loyalty points and history (optional user)
+
+## Development server
 
 ```bash
 npm run dev
